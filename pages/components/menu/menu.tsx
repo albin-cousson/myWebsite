@@ -47,7 +47,6 @@ const dateVariant = {
   }),
   closed: {
     opacity: 0,
-    
   }
 };
 
@@ -89,11 +88,12 @@ export default function Menu({handleMenuClick}: {handleMenuClick: any}) {
         custom={dimensions.current.height}
         ref={containerRef}
       >
-        <motion.div className={styles.background} variants={sidebar} >
+        <motion.div className={styles.background} variants={sidebar}>
           <motion.div
+            className={styles.date}
             animate={isOpen ? "open" : "closed"}
             variants={dateVariant}
-            >
+          >
             2026
           </motion.div>
         </motion.div>

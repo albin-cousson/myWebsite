@@ -38,7 +38,6 @@ export default function ExperiencePopup({ experience, onClose }: ExperiencePopup
         </button>
 
         <header className={styles.header}>
-          <span className={styles.eyebrow}>Carnet d&rsquo;expédition</span>
           <h3 className={styles.company}>
             {experience.company}
             <span className={styles.location}>, {experience.location}</span>
@@ -63,7 +62,7 @@ export default function ExperiencePopup({ experience, onClose }: ExperiencePopup
 
         {experience.stack && (
           <>
-            <span className={styles.stackLabel}>Équipement &amp; butin</span>
+            <span className={styles.stackLabel}>Stack technique</span>
             <ul className={styles.stack}>
               {experience.stack.map((tech) => (
                 <li key={tech}>{tech}</li>

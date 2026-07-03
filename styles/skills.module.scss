@@ -51,15 +51,8 @@ $font-display: 'Cinzel', serif;
     align-content: center;
     height: 100%;
     width: 100%;
-    border-radius: 0;
-    clip-path: polygon(
-      0 0,
-      100% 0,
-      100% calc(100% - 24px),
-      calc(100% - 24px) 100%,
-      24px 100%,
-      0 calc(100% - 24px)
-    );
+    border-radius: 0 0 24px 24px;
+    overflow: hidden;
     background:
       radial-gradient(circle at 10% 90%, rgba($gold-treasure, 0.08), transparent 55%),
       repeating-linear-gradient(135deg, rgba($map-ink, 0.03) 0 1px, transparent 1px 14px),

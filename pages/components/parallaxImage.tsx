@@ -49,15 +49,9 @@ export default function ParallaxImage({ refForNavigate }: { refForNavigate: any 
         <span className={`${styles.corner} ${styles.cornerBR}`} aria-hidden="true" />
 
         <div className={styles.heroContent}>
-          <span className={styles.eyebrow}>Carnet d&rsquo;expédition — édition développeur</span>
+          <p className={styles.role}>Développeur Full-Stack - Typescript | Node.js</p>
           {/* 👇 remplace par ton nom et ton titre */}
           <h1 className={styles.name}>Albin Cousson</h1>
-          <p className={styles.role}>Développeur Full-Stack</p>
-        </div>
-
-        <div className={styles.scrollCue} aria-hidden="true">
-          <span>Descendre dans la jungle</span>
-          <div className={styles.scrollLine} />
         </div>
       </div>
     </>
