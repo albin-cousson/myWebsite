@@ -18,9 +18,10 @@ export default function Navigation({ handleMenuClick }: { handleMenuClick: any }
     <motion.ul className={styles.navigation} variants={variants}>
       <MenuItem handleMenuClick={handleMenuClick} icon="/icons/heart.png" label="Bienvenue" />
       <MenuItem handleMenuClick={handleMenuClick} icon="/icons/user.png" label="Une image de moi" />
+      <MenuItem handleMenuClick={handleMenuClick} icon="/icons/graduation-cap.png" label="Ma formation" />
       <MenuItem handleMenuClick={handleMenuClick} icon="/icons/interrogation.png" label="Intro" />
       <MenuItem handleMenuClick={handleMenuClick} icon="/icons/briefcase.png" label="Mon parcours" />
-      <MenuItem handleMenuClick={handleMenuClick} icon="/icons/graduation-cap.png" label="Mes compétences" />
+      <MenuItem handleMenuClick={handleMenuClick} icon="/icons/sunflower.png" label="Mes compétences" />
       <MenuItem handleMenuClick={handleMenuClick} icon="/icons/comment.png" label="Contactez-moi" />
     </motion.ul>
   )
