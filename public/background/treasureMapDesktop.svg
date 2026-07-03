@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="parchment" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6efdf"/>
+      <stop offset="55%" stop-color="#ece4d3"/>
+      <stop offset="100%" stop-color="#cdbb92"/>
+    </linearGradient>
+    <radialGradient id="ageVignette" cx="50%" cy="48%" r="75%">
+      <stop offset="55%" stop-color="#2a1d12" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#2a1d12" stop-opacity="0.2"/>
+    </radialGradient>
+    <radialGradient id="centerGlow" cx="50%" cy="46%" r="34%">
+      <stop offset="0%" stop-color="#f8ecc8" stop-opacity="0.9"/>
+      <stop offset="60%" stop-color="#f4ecdb" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#f4ecdb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="xGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.055 0"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#parchment)"/>
+  <rect width="1920" height="1080" filter="url(#grain)"/>
+
+  <!-- taches de vieillissement -->
+  <g fill="#8a6a3a" opacity="0.08">
+    <ellipse cx="260" cy="230" rx="150" ry="90" transform="rotate(-16 260 230)"/>
+    <ellipse cx="1660" cy="860" rx="170" ry="105" transform="rotate(14 1660 860)"/>
+    <ellipse cx="1500" cy="180" rx="95" ry="60" transform="rotate(28 1500 180)"/>
+  </g>
+
+  <rect width="1920" height="1080" fill="url(#centerGlow)"/>
+
+  <!-- crête de montagnes -->
+  <path d="M0,190 L130,135 L235,180 L360,105 L480,175 L610,118 L745,182 L880,125 L1015,180 L1150,120 L1285,178 L1420,110 L1555,175 L1690,120 L1920,155"
+        fill="none" stroke="#2a1d12" stroke-width="5" opacity="0.2" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- côte / vagues -->
+  <path d="M0,955 Q64,935 128,955 T256,955 T384,955 T512,955 T640,955 T768,955 T896,955 T1024,955 T1152,955 T1280,955 T1408,955 T1536,955 T1664,955 T1792,955 T1920,955"
+        fill="none" stroke="#2a1d12" stroke-width="5" opacity="0.17"/>
+  <path d="M0,995 Q64,977 128,995 T256,995 T384,995 T512,995 T640,995 T768,995 T896,995 T1024,995 T1152,995 T1280,995 T1408,995 T1536,995 T1664,995 T1792,995 T1920,995"
+        fill="none" stroke="#2a1d12" stroke-width="3.5" opacity="0.12"/>
+
+  <!-- cadre décoratif -->
+  <g stroke="#a9842a" fill="none" opacity="0.6">
+    <rect x="54" y="54" width="1812" height="972" stroke-width="4"/>
+    <rect x="72" y="72" width="1776" height="936" stroke-width="1.5"/>
+  </g>
+  <!-- fioritures d'angle -->
+  <g stroke="#a9842a" stroke-width="2.5" fill="none" opacity="0.55" stroke-linecap="round">
+    <path d="M72,120 C 115,98 138,98 172,72"/>
+    <path d="M1848,120 C 1805,98 1782,98 1748,72"/>
+    <path d="M72,960 C 115,982 138,982 172,1008"/>
+    <path d="M1848,960 C 1805,982 1782,982 1748,1008"/>
+  </g>
+
+  <!-- sentier en pointillés -->
+  <path d="M420,880 C 520,780 590,700 680,640 C 770,580 850,540 960,480"
+        fill="none" stroke="#6b4e16" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 26" opacity="0.65"/>
+  <g fill="#a9842a" opacity="0.58">
+    <circle cx="500" cy="800" r="7.5"/>
+    <circle cx="640" cy="670" r="7.5"/>
+    <circle cx="800" cy="560" r="7.5"/>
+  </g>
+
+  <!-- X marque l'emplacement -->
+  <circle cx="1000" cy="460" r="100" fill="url(#xGlow)"/>
+  <circle cx="1000" cy="460" r="62" fill="none" stroke="#a9842a" stroke-width="2.5" stroke-dasharray="3 11" opacity="0.68"/>
+  <g stroke="#5c3a1e" stroke-width="16" stroke-linecap="round">
+    <line x1="962" y1="422" x2="1038" y2="498"/>
+    <line x1="1038" y1="422" x2="962" y2="498"/>
+  </g>
+
+  <!-- rose des vents -->
+  <g transform="translate(1560,790)" opacity="0.56">
+    <circle r="122" fill="none" stroke="#a9842a" stroke-width="2.5"/>
+    <circle r="90" fill="none" stroke="#a9842a" stroke-width="1.2"/>
+    <g stroke="#a9842a" stroke-width="2.2">
+      <line x1="0" y1="-122" x2="0" y2="122"/>
+      <line x1="-122" y1="0" x2="122" y2="0"/>
+      <line x1="-86" y1="-86" x2="86" y2="86"/>
+      <line x1="86" y1="-86" x2="-86" y2="86"/>
+    </g>
+    <path d="M0,-104 L15,0 L0,104 L-15,0 Z" fill="#d4af37" opacity="0.92"/>
+    <path d="M-104,0 L0,15 L104,0 L0,-15 Z" fill="#a9842a" opacity="0.78"/>
+  </g>
+
+  <!-- palmiers -->
+  <g transform="translate(300,900) scale(0.95)" opacity="0.22" fill="#2a1d12">
+    <rect x="-6" y="-40" width="12" height="90" rx="4"/>
+    <path d="M0,-40 C -70,-70 -110,-40 -140,10 C -95,-10 -55,-20 0,-15 Z"/>
+    <path d="M0,-40 C 70,-70 110,-40 140,10 C 95,-10 55,-20 0,-15 Z"/>
+    <path d="M0,-40 C -50,-90 -40,-130 -10,-160 C -30,-110 -20,-70 0,-50 Z"/>
+    <path d="M0,-40 C 50,-90 40,-130 10,-160 C 30,-110 20,-70 0,-50 Z"/>
+  </g>
+  <g transform="translate(1750,910) scale(0.7)" opacity="0.18" fill="#2a1d12">
+    <rect x="-6" y="-40" width="12" height="90" rx="4"/>
+    <path d="M0,-40 C -70,-70 -110,-40 -140,10 C -95,-10 -55,-20 0,-15 Z"/>
+    <path d="M0,-40 C 70,-70 110,-40 140,10 C 95,-10 55,-20 0,-15 Z"/>
+    <path d="M0,-40 C -50,-90 -40,-130 -10,-160 C -30,-110 -20,-70 0,-50 Z"/>
+    <path d="M0,-40 C 50,-90 40,-130 10,-160 C 30,-110 20,-70 0,-50 Z"/>
+  </g>
+
+  <rect width="1920" height="1080" fill="url(#ageVignette)"/>
+</svg>

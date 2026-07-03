@@ -118,16 +118,6 @@ $font-mono: 'IBM Plex Mono', monospace;
 .header {
   margin-bottom: 0.25rem;
 
-  .eyebrow {
-    display: block;
-    font-family: $font-mono;
-    font-size: 0.68rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: rgba($gold-treasure, 0.75);
-    margin-bottom: 0.6rem;
-  }
-
   .company {
     font-family: $font-display;
     font-size: 1.65rem;

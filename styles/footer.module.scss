@@ -47,7 +47,7 @@ $font-mono: 'IBM Plex Mono', monospace;
 
         .footerHeading {
             width: 100%;
-            margin-top: 0;
+            margin-top: 20px;
             margin-bottom: 80px;
 
             font-family: $font-display;
@@ -163,6 +163,10 @@ $font-mono: 'IBM Plex Mono', monospace;
                 .footerContactTel {
                     font-size: 22px;
                 }
+            }
+
+            .footerSocials {
+                margin-top: 26px;
             }
         }
     }

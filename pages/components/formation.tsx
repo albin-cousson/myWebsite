@@ -24,13 +24,13 @@ export default function Formation({ refForNavigate }: { refForNavigate: any }) {
   const [glow, setGlow] = useState({ x: 50, y: 50 });
   const [isDesktop, setIsDesktop] = useState(false);
 
-  // pièce qui s'incline légèrement vers le curseur, comme suspendue à un fil
+  // pièce qui s'incline vers le curseur, comme suspendue à un fil
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
-  const springX = useSpring(mouseX, { stiffness: 120, damping: 16, mass: 0.4 });
-  const springY = useSpring(mouseY, { stiffness: 120, damping: 16, mass: 0.4 });
-  const tiltRotateX = useTransform(springY, [0, 1], [9, -9]);
-  const tiltRotateY = useTransform(springX, [0, 1], [-9, 9]);
+  const springX = useSpring(mouseX, { stiffness: 140, damping: 14, mass: 0.4 });
+  const springY = useSpring(mouseY, { stiffness: 140, damping: 14, mass: 0.4 });
+  const tiltRotateX = useTransform(springY, [0, 1], [18, -18]);
+  const tiltRotateY = useTransform(springX, [0, 1], [-18, 18]);
 
   useEffect(() => {
     const check = () => setIsDesktop(window.innerWidth >= 1024);
@@ -179,15 +179,6 @@ export default function Formation({ refForNavigate }: { refForNavigate: any }) {
           </motion.div>
 
           <div className={styles.tablet}>
-            <motion.span
-              className={styles.eyebrow}
-              initial={{ opacity: 0, y: 10 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: 0.15 }}
-            >
-              Relique retrouvée dans les ruines
-            </motion.span>
-
             <div className={styles.chiselLines}>
               {DIPLOMA_LINES.map((line, i) => (
                 <motion.div
@@ -195,7 +186,7 @@ export default function Formation({ refForNavigate }: { refForNavigate: any }) {
                   className={`${styles.chiselLine} ${styles[line.key]}`}
                   initial={{ clipPath: 'inset(0 100% 0 0)' }}
                   animate={isInView ? { clipPath: 'inset(0 0% 0 0)' } : {}}
-                  transition={{ duration: 0.8, delay: 0.35 + i * 0.18, ease: [0.65, 0, 0.35, 1] }}
+                  transition={{ duration: 0.8, delay: 0.2 + i * 0.18, ease: [0.65, 0, 0.35, 1] }}
                 >
                   {line.text}
                 </motion.div>

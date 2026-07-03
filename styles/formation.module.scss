@@ -45,7 +45,6 @@ $font-mono: 'IBM Plex Mono', monospace;
     --tablet-pad-y: clamp(14px, 2.4svh, 28px);
     --tablet-pad-x: clamp(16px, 4vw, 32px);
     --tablet-max-width: 460px;
-    --eyebrow-mb: clamp(6px, 1.2svh, 14px);
     --chisel-gap: clamp(4px, 1svh, 10px);
     --degree-size: clamp(20px, 3.4svh, 30px);
     --field-size: clamp(13px, 1.8svh, 17px);
@@ -67,7 +66,6 @@ $font-mono: 'IBM Plex Mono', monospace;
         --tablet-pad-y: clamp(28px, 3.4svh, 46px);
         --tablet-pad-x: clamp(32px, 3vw, 52px);
         --tablet-max-width: 580px;
-        --eyebrow-mb: clamp(14px, 1.6svh, 22px);
         --chisel-gap: clamp(10px, 1.4svh, 18px);
         --degree-size: clamp(38px, 5svh, 58px);
         --field-size: clamp(20px, 2.6svh, 26px);
@@ -207,6 +205,10 @@ $font-mono: 'IBM Plex Mono', monospace;
     width: var(--medallion-size);
     height: var(--medallion-size);
     border-radius: 50%;
+
+    @media screen and (max-width: $mobile-breakpoint) {
+        margin: clamp(10px, 2svh, 22px) 0;
+    }
 
     &::after {
         content: '';
@@ -389,21 +391,6 @@ $font-mono: 'IBM Plex Mono', monospace;
     }
 }
 
-.eyebrow {
-    display: block;
-    margin-bottom: var(--eyebrow-mb);
-    font-family: $font-mono;
-    font-size: 12px;
-    line-height: 1.2;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: $gold-treasure;
-    opacity: 0.85;
-
-    @media screen and (min-width: $desktop-breakpoint) {
-        font-size: 14px;
-    }
-}
 
 .chiselLines {
     display: flex;

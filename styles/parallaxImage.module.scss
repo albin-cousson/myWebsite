@@ -8,7 +8,6 @@ $parchment-ink: #ece4d3;
 
 $font-display: 'Cinzel', serif;
 $font-body: 'Spectral', Georgia, serif;
-$font-mono: 'IBM Plex Mono', monospace;
 
 .imageWrapper {
     z-index: -5;
@@ -16,6 +15,10 @@ $font-mono: 'IBM Plex Mono', monospace;
     top: 0;
     height: 100vh;
     overflow: hidden;
+    // évite le "flash" de la section en avant-plan pendant un scroll très rapide :
+    // force sa propre couche de composition au lieu d'en dépendre au moment du scroll
+    will-change: transform;
+    transform: translateZ(0);
 }
 
 // voile teinté jungle/or, en multiply pour se fondre dans la photo plutôt que la cacher
@@ -68,24 +71,31 @@ $font-mono: 'IBM Plex Mono', monospace;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    // le portrait occupe le centre de la photo : le nom reste en haut, le titre
+    // descend en bas, pour ne jamais couvrir le visage entre les deux
+    justify-content: space-between;
     text-align: center;
-    padding: 0 1.5rem;
+    padding: clamp(64px, 12vh, 120px) 1.5rem;
 
-    .eyebrow {
-        font-family: $font-mono;
-        font-size: 0.75rem;
-        letter-spacing: 0.28em;
-        text-transform: uppercase;
-        color: $gold-treasure-soft;
-        margin-bottom: 1.25rem;
-        text-shadow: 0 1px 8px rgba($jungle-night, 0.9);
+    // sur PC : le rôle descend un peu, le nom remonte un peu (les deux paddings
+    // augmentent — chacun repousse son texte loin de son bord, donc vers le centre)
+    @media screen and (min-width: 768px) {
+        padding-top: calc(clamp(64px, 12vh, 120px) + 28px);
+        padding-bottom: calc(clamp(64px, 12vh, 120px) + 28px);
+    }
+
+    // sur mobile : beaucoup plus de marge, le nom et le rôle se resserrent bien
+    // plus vers le centre de la photo
+    @media screen and (max-width: 767px) {
+        padding-top: calc(clamp(40px, 8vh, 72px) + 56px);
+        padding-bottom: calc(clamp(40px, 8vh, 72px) + 56px);
     }
 
     .name {
         font-family: $font-display;
         font-weight: 600;
         font-size: 4.5rem;
+        line-height: 1.1;
         letter-spacing: 0.04em;
         text-transform: uppercase;
         margin: 0;
@@ -102,10 +112,10 @@ $font-mono: 'IBM Plex Mono', monospace;
     }
 
     .role {
-        margin-top: 1rem;
         font-family: $font-body;
         font-style: italic;
         font-size: 1.4rem;
+        line-height: 1.2;
         color: $parchment-ink;
         text-shadow: 0 1px 10px rgba($jungle-night, 0.95);
 
@@ -115,38 +125,3 @@ $font-mono: 'IBM Plex Mono', monospace;
     }
 }
 
-.scrollCue {
-    position: absolute;
-    bottom: 48px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.6rem;
-    color: rgba($gold-treasure-soft, 0.8);
-    font-family: $font-mono;
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    text-align: center;
-
-    .scrollLine {
-        width: 1px;
-        height: 36px;
-        background: linear-gradient(to bottom, $gold-treasure, transparent);
-        animation: scrollPulse 1.8s ease-in-out infinite;
-    }
-}
-
-@keyframes scrollPulse {
-    0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
-    50% { opacity: 1; transform: scaleY(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .scrollLine {
-        animation: none;
-    }
-}

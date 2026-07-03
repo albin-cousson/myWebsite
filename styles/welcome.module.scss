@@ -6,6 +6,7 @@ $gold-treasure: #d4af37;
 $gold-treasure-soft: #ecd08c;
 $gold-treasure-deep: #a9842a;
 $parchment-ink: #ece4d3;
+$welcome-ink: #142b1b;
 
 $font-display: 'Cinzel', serif;
 
@@ -21,20 +22,7 @@ $font-display: 'Cinzel', serif;
   display: flex;
   justify-content: center;
   align-items: center;
-  background: $jungle-night;
-
-  // léger voile jungle/or par-dessus les images pour les fondre dans le thème
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse at center, transparent 40%, rgba($jungle-night, 0.7) 100%),
-      linear-gradient(160deg, rgba($jungle-night, 0.35), rgba($jungle-canopy, 0.12) 50%, rgba($jungle-night, 0.45));
-    mix-blend-mode: multiply;
-  }
+  background: $parchment-ink;
 }
 
 .welcomeMotionImage {
@@ -43,6 +31,13 @@ $font-display: 'Cinzel', serif;
   width: 100%;
   inset: 0px;
   object-fit: cover;
+}
+
+// calque flou de la même carte — évite d'avoir à maintenir deux fichiers
+// image distincts tout en gardant l'effet de fondu flou -> net au scroll
+.welcomeMotionImageBlur {
+  filter: blur(26px);
+  transform: scale(1.06);
 }
 
 .welcomeMotionText {
@@ -55,7 +50,7 @@ $font-display: 'Cinzel', serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.25;
-  color: $gold-treasure-soft;
+  color: $welcome-ink;
   // relief "gravé" doré, plus cohérent que le text-shadow dur d'origine
   text-shadow:
     0 1px 0 $gold-treasure-deep,
@@ -66,11 +61,10 @@ $font-display: 'Cinzel', serif;
     font-size: 30px;
   }
 
-  // "ALBIN" — dernière ligne, le point d'orgue
+  // "CV" — mis en valeur au fil du texte
   .highlight {
     display: inline-block;
-    margin-top: 0.15em;
-    background: linear-gradient(95deg, $gold-treasure-soft, $gold-treasure 55%, $jungle-canopy 130%);
+    background: linear-gradient(95deg, $welcome-ink, $gold-treasure 55%, $jungle-canopy 130%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

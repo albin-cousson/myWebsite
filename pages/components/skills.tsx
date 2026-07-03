@@ -285,32 +285,34 @@ export default function Skills({ refForNavigate }: { refForNavigate: any }) {
       Bodies.rectangle(clientWidth / 2, clientHeight + offset, clientWidth, 50.5, options),
     ]
 
-    const BALL_RADIUS = 58;
+    const isDesktop = clientWidth > 911;
+    // billes plus petites sur mobile pour qu'elles tiennent toutes dans le cadre,
+    // quelle que soit la hauteur de l'écran
+    const BALL_RADIUS = isDesktop ? 58 : 44;
     const BALL_GAP = BALL_RADIUS * 2 + 20;
     let ceilingTimer: ReturnType<typeof setInterval> | undefined;
 
     if (boxIsInView) {
       const cx = clientWidth / 2;
       const ballDefs = [
-        { label: 'React.js',   material: 'turquoise' },
-        { label: 'Angular',    material: 'spondyle'  },
-        { label: 'Vue.js',     material: 'jade'      },
-        { label: 'Express.js', material: 'gold'      },
-        { label: 'NestJS',     material: 'spondyle'  },
-        { label: 'Docker',     material: 'turquoise' },
-        { label: 'Git',        material: 'jade'      },
-        { label: 'Jira',       material: 'gold'      },
-        { label: 'Ionic',      material: 'turquoise' },
-        { label: 'Expo',       material: 'obsidian'  },
-        { label: 'Node',       material: 'jade'      },
-        { label: 'REST API',   material: 'gold'      },
-        { label: 'TypeScript', material: 'turquoise' },
-        { label: 'JavaScript', material: 'gold'      },
-        { label: 'CI/CD',      material: 'spondyle'  },
-        { label: 'Unix',       material: 'obsidian'  },
+        { label: 'React.js',    material: 'turquoise' },
+        { label: 'Angular',     material: 'spondyle'  },
+        { label: 'Vue.js',      material: 'jade'      },
+        { label: 'Express.js',  material: 'gold'      },
+        { label: 'NestJS',      material: 'spondyle'  },
+        { label: 'Docker',      material: 'turquoise' },
+        { label: 'Git',         material: 'jade'      },
+        { label: 'Jira',        material: 'gold'      },
+        { label: 'Ionic',       material: 'turquoise' },
+        { label: 'Expo',        material: 'obsidian'  },
+        { label: 'Node',        material: 'jade'      },
+        { label: 'REST API',    material: 'gold'      },
+        { label: 'TypeScript',  material: 'turquoise' },
+        { label: 'JavaScript',  material: 'gold'      },
+        { label: 'CI/CD',       material: 'spondyle'  },
+        { label: 'Unix',        material: 'obsidian'  },
+        { label: 'Claude Code', material: 'obsidian'  },
       ];
-
-      const isDesktop = clientWidth > 911;
 
       bodies.push(
         ...ballDefs.map(({ label, material }, i) => {
