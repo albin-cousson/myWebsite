@@ -31,13 +31,16 @@ $font-display: 'Cinzel', serif;
   width: 100%;
   inset: 0px;
   object-fit: cover;
+  // évite de repeindre l'image (et son éventuel filter) à chaque frame de scroll :
+  // le calque est mis en cache par le GPU, seul le fondu (opacity) est recalculé
+  will-change: opacity;
 }
 
 // calque flou de la même carte — évite d'avoir à maintenir deux fichiers
 // image distincts tout en gardant l'effet de fondu flou -> net au scroll
 .welcomeMotionImageBlur {
   filter: blur(26px);
-  transform: scale(1.06);
+  transform: scale(1.06) translateZ(0);
 }
 
 .welcomeMotionText {
