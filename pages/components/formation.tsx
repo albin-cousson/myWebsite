@@ -1,6 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 import styles from '@/styles/formation.module.scss';
+
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
+// useLayoutEffect s'applique avant le premier paint : le texte reste caché dès le
+// départ au lieu de s'afficher un instant puis disparaître pour laisser place à l'effet
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 const RAY_COUNT = 16;
 const RAYS = Array.from({ length: RAY_COUNT }, (_, i) => i);
@@ -12,12 +21,14 @@ const DIPLOMA_LINES = [
   { key: 'degree', text: 'Licence' },
   { key: 'field', text: 'Développement web, technique et numérique' },
   { key: 'school', text: 'Université de Haute-Alsace' },
-  { key: 'years', text: '2020 — 2022' },
+  { key: 'years', text: '2022 — 2024' },
 ];
 
 export default function Formation({ refForNavigate }: { refForNavigate: any }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const medallionRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const lineRefs = useRef<Array<HTMLDivElement | null>>([]);
   const isInView = useInView(sectionRef, { once: true, amount: 0.35 });
 
   const [dust, setDust] = useState<DustMote[] | null>(null);
@@ -76,6 +87,50 @@ export default function Formation({ refForNavigate }: { refForNavigate: any }) {
     };
   }, [isDesktop, mouseX, mouseY]);
 
+  useIsomorphicLayoutEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const container = sectionRef.current;
+    const title = titleRef.current;
+    const lines = lineRefs.current.filter((el): el is HTMLDivElement => el !== null);
+    if (reduceMotion || !container || !title || lines.length === 0) return;
+
+    let splitTitle: SplitText | undefined;
+
+    // même effet que sur "À propos" : titre gravé lettre par lettre, texte gravé
+    // ligne par ligne (balayage gauche à droite). Piloté par ScrollTrigger (comme
+    // "À propos") plutôt que par isInView : l'état caché est posé dès le montage,
+    // avant le premier paint, sans attendre que l'IntersectionObserver réagisse
+    const ctx = gsap.context(() => {
+      splitTitle = new SplitText(title, { type: 'chars' });
+
+      gsap.from(splitTitle.chars, {
+        opacity: 0,
+        yPercent: 130,
+        rotateX: -80,
+        stagger: 0.025,
+        duration: 0.7,
+        ease: 'back.out(1.6)',
+        scrollTrigger: { trigger: container, start: 'top 72%', once: true },
+      });
+
+      gsap.fromTo(lines,
+        { clipPath: 'inset(0 100% 0 0)' },
+        {
+          clipPath: 'inset(0 0% 0 0)',
+          duration: 0.8,
+          stagger: 0.12,
+          ease: 'power3.inOut',
+          scrollTrigger: { trigger: container, start: 'top 62%', once: true },
+        }
+      );
+    }, container);
+
+    return () => {
+      ctx.revert();
+      splitTitle?.revert();
+    };
+  }, []);
+
   const handleMedallionMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = medallionRef.current?.getBoundingClientRect();
     if (!rect) return;
@@ -90,14 +145,9 @@ export default function Formation({ refForNavigate }: { refForNavigate: any }) {
       <div className={styles.ambience} aria-hidden="true" />
 
       <div ref={sectionRef} className={styles.formationInner}>
-        <motion.h1
-          className={styles.sectionTitle}
-          initial={{ opacity: 0, y: 16 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
+        <h1 ref={titleRef} className={styles.sectionTitle}>
           Ma formation
-        </motion.h1>
+        </h1>
 
         <div className={styles.content}>
           {dust && (
@@ -172,7 +222,7 @@ export default function Formation({ refForNavigate }: { refForNavigate: any }) {
 
             <div className={styles.medallionFace}>
               <span className={styles.medallionMonogram}>UHA 4.0</span>
-              <span className={styles.medallionYears}>2020 – 2022</span>
+              <span className={styles.medallionYears}>2022 – 2024</span>
             </div>
 
             <div className={styles.medallionGlow} aria-hidden="true" />
@@ -181,15 +231,13 @@ export default function Formation({ refForNavigate }: { refForNavigate: any }) {
           <div className={styles.tablet}>
             <div className={styles.chiselLines}>
               {DIPLOMA_LINES.map((line, i) => (
-                <motion.div
+                <div
                   key={line.key}
+                  ref={(el) => { lineRefs.current[i] = el; }}
                   className={`${styles.chiselLine} ${styles[line.key]}`}
-                  initial={{ clipPath: 'inset(0 100% 0 0)' }}
-                  animate={isInView ? { clipPath: 'inset(0 0% 0 0)' } : {}}
-                  transition={{ duration: 0.8, delay: 0.2 + i * 0.18, ease: [0.65, 0, 0.35, 1] }}
                 >
                   {line.text}
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>

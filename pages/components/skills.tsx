@@ -174,6 +174,9 @@ export default function Skills({ refForNavigate }: { refForNavigate: any }) {
 
   useEffect(() => {
 
+    // gemme actuellement draguée par la souris/le doigt : glow renforcé (voir mouseConstraint plus bas)
+    let draggedBody: any = null;
+
     let render = Render.create({
       engine: engine,
       element: refForNavigate.current,
@@ -226,6 +229,20 @@ export default function Skills({ refForNavigate }: { refForNavigate: any }) {
           // gemme + reflet tournent avec la bille
           ctx.save();
           ctx.translate(x, y);
+
+          // halo pulsé façon lueur de trésor, renforcé sur la gemme qu'on drague
+          const isDragged = draggedBody === body;
+          const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.0016 + x * 0.01 + y * 0.01);
+          ctx.beginPath();
+          ctx.arc(0, 0, r * (isDragged ? 1.5 : 1.18), 0, Math.PI * 2);
+          ctx.fillStyle = mat.rim;
+          ctx.shadowColor = mat.rim;
+          ctx.shadowBlur = r * (isDragged ? 1.8 : 0.9 * pulse);
+          ctx.globalAlpha = isDragged ? 0.5 : 0.22 * pulse;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.shadowBlur = 0;
+
           ctx.rotate(body.angle);
 
           // 1. corps de la gemme : dégradé sphérique
@@ -371,6 +388,10 @@ export default function Skills({ refForNavigate }: { refForNavigate: any }) {
       });
 
     Composite.add(world, mouseConstraint);
+
+    // suit la gemme draguée pour lui donner un glow renforcé (voir createGemRenderer)
+    Matter.Events.on(mouseConstraint, 'startdrag', (event: any) => { draggedBody = event.body; });
+    Matter.Events.on(mouseConstraint, 'enddrag', () => { draggedBody = null; });
 
     // keep the mouse in sync with rendering
     render.mouse = mouse;
