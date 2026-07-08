@@ -43,6 +43,13 @@ $font-display: 'Cinzel', serif;
   transform: scale(1.06) translateZ(0);
 }
 
+.welcomeDust {
+  position: absolute;
+  inset: 0px;
+  z-index: 2;
+  pointer-events: none;
+}
+
 .welcomeMotionText {
   z-index: 3;
   will-change: transform, opacity;

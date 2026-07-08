@@ -32,7 +32,7 @@ export default function ExperiencePopup({ experience, onClose }: ExperiencePopup
 
   return (
     <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.popup} onClick={(e) => e.stopPropagation()}>
+      <div className={styles.popup} data-lenis-prevent onClick={(e) => e.stopPropagation()}>
         <button className={styles.closeButton} onClick={onClose} aria-label="Fermer">
           <span>×</span>
         </button>
