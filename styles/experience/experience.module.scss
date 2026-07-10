@@ -201,17 +201,41 @@ $card-positions: (
     }
 
     .experienceCard {
-        transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        // le transform (tilt + scale) est piloté par Framer Motion (ExperienceCard.tsx) :
+        // une transition CSS sur "transform" ferait lutter les deux systèmes d'easing
+        transition: box-shadow 0.35s ease, border-color 0.35s ease;
         will-change: transform;
+
+        // halo doré qui suit le curseur, façon gemme qui capte la lumière (--mx/--my
+        // posés par ExperienceCard.tsx). Hérite sinon du fond/ombre/chamfer de la carte
+        // via le sélecteur générique "div" plus haut : on le reset explicitement.
+        .cardGlow {
+            position: absolute;
+            inset: 0;
+            // négatif : peint sous header/section (non positionnés, donc peints
+            // au-dessus des descendants positionnés à z-index >= 0 par défaut)
+            z-index: -1;
+            margin: 0;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba($gold-treasure, 0.28), transparent 55%);
+            box-shadow: none;
+            clip-path: none;
+            border: 0;
+            transition: opacity 0.35s ease;
+        }
 
         @media (hover: hover) and (pointer: fine) {
             &:hover {
-                transform: scale(1.01);
                 border-color: rgba($jungle-canopy, 0.6);
                 box-shadow:
                     0 0 0 1px rgba($jungle-canopy, 0.35),
                     0 15px 40px rgba(0, 0, 0, 0.45),
                     0 0 35px rgba($jungle-canopy, 0.18);
+            }
+
+            &:hover .cardGlow {
+                opacity: 1;
             }
         }
     }

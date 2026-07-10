@@ -23,8 +23,18 @@ export default function Home() {
 
   const [isScrollMiddle, setIsScrollMiddle] = useState(false);
 
-  const handleMenuClick = (refName: any) => {
-    const ref = (refName === 'Bienvenue' ? welcome : (refName === 'Une image de moi' ? parallaxImage : (refName === 'Ma formation' ? formation : (refName === 'Intro' ? intro : (refName === 'Mon parcours' ? experience : (refName === 'Mes compétences' ? skills : footer))))));
+  const sectionRefs: Record<string, React.RefObject<HTMLElement>> = {
+    'Bienvenue': welcome,
+    'Une image de moi': parallaxImage,
+    'Ma formation': formation,
+    'Intro': intro,
+    'Mon parcours': experience,
+    'Mes compétences': skills,
+    'Contactez-moi': footer,
+  };
+
+  const handleMenuClick = (refName: string) => {
+    const ref = sectionRefs[refName];
     if (ref && ref.current) {
       ref.current.scrollIntoView({ behavior: 'smooth' });
     }

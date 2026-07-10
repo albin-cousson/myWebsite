@@ -9,6 +9,12 @@ $parchment-ink: #ece4d3;
 $font-display: 'Cinzel', serif;
 $font-body: 'Spectral', Georgia, serif;
 
+// conteneur NON sticky : sert uniquement de repère de scroll pour le zoom-out
+// (voir parallaxImage.tsx). Sa hauteur suit naturellement celle de .imageWrapper.
+.zoomSection {
+    position: relative;
+}
+
 .imageWrapper {
     z-index: -5;
     position: sticky;
@@ -19,6 +25,26 @@ $font-body: 'Spectral', Georgia, serif;
     // force sa propre couche de composition au lieu d'en dépendre au moment du scroll
     will-change: transform;
     transform: translateZ(0);
+}
+
+// calque scalé indépendamment : seule la photo se dézoome, le cadre (coins,
+// texte, voiles) reste stable pendant le scroll
+.zoomLayer {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+}
+
+// grain "vieux papier" superposé à la photo, façon photo d'expédition développée
+.grainOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    filter: url(#oldPaperGrain);
+    background: #808080;
+    mix-blend-mode: overlay;
+    opacity: 0.2;
 }
 
 // voile teinté jungle/or, en multiply pour se fondre dans la photo plutôt que la cacher

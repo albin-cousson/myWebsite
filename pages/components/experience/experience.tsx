@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import styles from '@/styles/experience/experience.module.scss';
 import { experiences } from '@/data/experiences';
 import type { Experience as ExperienceType } from '@/data/experiences';
+import ExperienceCard from './ExperienceCard';
 import ExperiencePopup from './ExperiencePopup';
 
 export default function Experience({ refForNavigate }: { refForNavigate: any }) {
@@ -32,29 +33,14 @@ export default function Experience({ refForNavigate }: { refForNavigate: any }) 
     <>
       <div ref={refForNavigate} className={styles.experienceContainer}>
         {experiences.map((exp) => (
-          <div
+          <ExperienceCard
             key={exp.id}
+            exp={exp}
             className={`${styles[exp.id]} ${styles.experienceCard}`}
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onClick={() => setSelectedExperience(exp)}
-          >
-            <header>
-              <div>
-                <h3>{exp.company}, {exp.location}</h3>
-              </div>
-            </header>
-            <section>
-              <ul>
-                <li>
-                    <div>
-                        {exp.periodStart} <br/>-<br/> {exp.periodEnd}
-                    </div>
-                    <h4>{exp.shortDescription}</h4>
-                </li>
-              </ul>
-            </section>
-          </div>
+          />
         ))}
       </div>
 
