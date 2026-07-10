@@ -122,7 +122,10 @@ $font-mono: 'IBM Plex Mono', monospace;
             color: $gold-treasure;
             border: 1px solid rgba($gold-treasure, 0.35);
             background: transparent;
-            transition: color .35s ease, background .35s ease, border-color .35s ease, transform .25s ease;
+            // le transform (déplacement magnétique + scale au hover) est piloté par
+            // Framer Motion (footer.tsx, MagneticLink) : une transition CSS sur "transform"
+            // ferait lutter les deux systèmes d'easing
+            transition: color .35s ease, background .35s ease, border-color .35s ease;
 
             svg {
                 width: 20px;
@@ -133,7 +136,6 @@ $font-mono: 'IBM Plex Mono', monospace;
                 color: $jungle-night;
                 background: $gold-treasure;
                 border-color: $gold-treasure;
-                transform: scale(1.1);
             }
         }
     }
